@@ -26,7 +26,7 @@ class Timer
     int secondsLeft() const
     {
         int left = limit - static_cast<int>(passedSeconds());
-        return left > 0 ? left : 0;
+        return left > 0 ? left : 0;     //unless left iss more than zero return 0. otherwise returns remaining time
     }
 
     bool timeLimitReached() const
