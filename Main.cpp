@@ -34,7 +34,7 @@ int main()
       std::cout << "Band 3:" << resistor.getThirdBand() << '\n';
     }
     std::cout << "Multiplier: " << resistor.getMultiplierBand() << '\n';
-    std::cout << "Total: " << resistor.getTotal() << " ohms\n";
+    std::cout << "Total: " << resistor.getTotal(int) << " ohms\n";
 
     return 0;
 
