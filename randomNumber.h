@@ -27,7 +27,7 @@ class RandomNumberGenerator{
        int value = (firstBand*10) + secondBand;//add the significant values
         if (difficulty == 4)
          {
-          value *= value;
+          value *= 10;
           value += thirdBand;
          }
          
