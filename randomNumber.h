@@ -4,7 +4,7 @@
 
 class RandomNumberGenerator{
   private:
-    int firstBand , secondBand , multiplierBand;
+    int firstBand, secondBand, thirdBand, multiplierBand;
 
   public:
     RandomNumberGenerator()
@@ -18,6 +18,7 @@ class RandomNumberGenerator{
 
         firstBand = firstDigitDist(gen);
         secondBand= digitDist(gen);
+        thirdBand = digitDist(gen);
         multiplierBand = multiplierDist(gen);
     }
 
@@ -42,6 +43,10 @@ class RandomNumberGenerator{
     int getSecondBand()
     {
         return secondBand;
+    }
+    int getThirdBand()
+    {
+       return thirdBand;
     }
 
     int getMultiplierBand()

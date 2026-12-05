@@ -1,39 +1,35 @@
-#pragma once //pragmatically once
+#pragma once
+#include <chrono> // the time library
 
-#include <chrono>   //for taking time
+class Timer{
+    int time_limit; // max time allowed
 
-// Times how long the player takes to answer.
-// Start it when the question appears, then check it once they've answered.
-class Timer
-{
-     int limit;
     std::chrono::steady_clock::time_point startTime = std::chrono::steady_clock::now();
 
-  public:
-    explicit Timer(int limitSeconds) : limit(limitSeconds) {}
+    public:
+      explicit Timer(int limitSeconds) : time_limit(limitSeconds) {}
 
-    void start()
-    {
-        startTime = std::chrono::steady_clock::now();  //sets the timer to current time
-    }
+      void start()
+        {
+          startTime = std::chrono::steady_clock::now();
+        } // looking up the time again im doing this just for ease of use it checks the time on your device
+      double passedSeconds() const
+        {
+            std::chrono::duration<double> taken = std::chrono::steady_clock::now() - startTime;
+            return taken.count();
+        } // only way i could think of doing this, taking away new time fro old time
+       int secondsLeft() const
+        {
+          int left = time_limit-static_cast<int>(passedSeconds());
+          return left > 0 ? left : 0;
+        }
+        bool timeLimitReached() const
+        {
+          return passedSeconds() > time_limit;
 
-    double passedSeconds() const
-    {
-        std::chrono::duration<double> taken = std::chrono::steady_clock::now() - startTime;  // gets current time and less old time
-        return taken.count();
-    }
+        }
+        int getTimeLimit() const {return time_limit;}
 
-    int secondsLeft() const
-    {
-        int left = limit - static_cast<int>(passedSeconds());
-        return left > 0 ? left : 0;     //unless left iss more than zero return 0. otherwise returns remaining time
-    }
+        
 
-    bool timeLimitReached() const
-    {
-        return passedSeconds() > limit;
-    }
-
-    int getLimit() const { return limit; }
-
-};
+  };
