@@ -1,7 +1,7 @@
 #include "randomNumber.h"
-#include "ResistorColour.hpp"
 #include "Timer.hpp"
 #include "AnswerChecker.hpp"
+#include "Display.hpp"
 #include <iostream>
 #include <limits>
 #include <string>
@@ -33,6 +33,7 @@ std::string readAnswer()
 }
 int main()
 {
+  Display::enableColours();
 
   do
   {
@@ -62,7 +63,7 @@ int main()
   int answered =0;
   int question = 0;
 
-  std::cout << "\nYou have " << TIME_LIMIT << " seconds.\n" << "Answer within " << BONUS_TIME_AVAILABLE << "s for " << bonusPerSecond << " bonus points per seconds still remaining!\n";
+  Display::showRules(TIME_LIMIT,BONUS_TIME_AVAILABLE,bonusPerSecond);
 
   Timer gameTimer(TIME_LIMIT);
   gameTimer.start();
@@ -72,26 +73,17 @@ int main()
     question++;
     RandomNumberGenerator resistor;
 
-    std::cout << "\n Question: " << question << '\n' << " Score: " << score << '\n' << " Time Left: " << gameTimer.secondsLeft() << "s\n";
-
-    std::cout << "Band 1: " << colour::getColour(resistor.getFirstBand()) << '\n';
-    std::cout << "Band 2: " << colour::getColour(resistor.getSecondBand()) << '\n';
-    
-    if (bands ==  4 )
-    {
-      std::cout << "Band 3: " << colour::getColour(resistor.getThirdBand()) << '\n';
-
-    }
-    std::cout << "Multiplier: " << colour::getColour(resistor.getMultiplierBand()) << '\n';
+    Display::showQuestion(question,score,gameTimer.secondsLeft(), resistor, bands);
 
     Timer answerTimer(BONUS_TIME_AVAILABLE);
 
     answerTimer.start();
 
     std::string answer = readAnswer();
+    if (std::cin.eof()) break;
 
     if (gameTimer.timeLimitReached()){
-      std::cout << "Too late that answer doesnt count\n";
+      Display::showTooLate();
       break;
     }
     answered++;
@@ -104,18 +96,16 @@ int main()
 
       correctAnswers++;
 
-      std::cout << "Correct!\n " << POINTS_PER_CORRECT << " Points +" << bonus << " speed_bonus\n";
+      Display::showCorrect(POINTS_PER_CORRECT,bonus);
 
     }
     else
     {
-      std::cout << "Wrong!!! It was " << resistor.getTotal(bands) << " ohms\n";
+     Display::showWrong(resistor.getTotal(bands));
 
     }
   }
-  std::cout << "----------\nTime is up!----------\n----------Game Over----------\n";
-  std::cout << "Correct Answers : " << correctAnswers << "/" << answered << '\n';
-  std::cout << "Final score: " << score << '\n';
+  Display::showGameOver(correctAnswers,answered,score);
   
 
   return 0;
