@@ -33,10 +33,10 @@ public:
   static void enableColours()
   {
     #ifdef _WIN32
-           HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE);
+           HANDLE output = GetStdHandle(STD_OUTPUT_HANDLE);
            DWORD mode = 0;
-           GetConsoleMode(out,&mode);
-           SetConsoleMode(out, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
+           GetConsoleMode(output,&mode);
+           SetConsoleMode(output, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
     #endif
   }
 
