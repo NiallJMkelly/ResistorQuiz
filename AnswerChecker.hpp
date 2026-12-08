@@ -10,9 +10,9 @@ class AnswerChecker
    static bool check(const std::string &input, long long answer) //
           {
             double value = 0; //storage place
-            return parse(input,value) && std::llround(value) == answer;
+            return Simplify(input,value) && std::llround(value) == answer;
           }
-   static bool parse(const std::string &text, double &result)
+   static bool Simplify(const std::string &text, double &result)
   {
     std::string cleanedAnswer;     ///storage place for my answer
     for (char c : text)

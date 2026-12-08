@@ -5,10 +5,14 @@
 #include <iostream>
 #include <limits>
 #include <string>
+#include <thread>
+#include <chrono>
 
  double difficulty = 0;
 
 const int TIME_LIMIT = 60;
+const int DELAY_RULES = 5;
+const int DELAY_QUESTIONS = 1500;
 const int POINTS_PER_CORRECT = 100;
 const int BONUS_TIME_AVAILABLE = 10;
 const int BONUS_POINTS_PER_SECOND_3_BANDS = 10;
@@ -25,7 +29,7 @@ std::string readAnswer()
       return "";
 
     double ignored = 0;
-    if (AnswerChecker::parse(line,ignored))
+    if (AnswerChecker::Simplify(line,ignored))
       return line;
 
     std::cout << "Didn't understand that one. Make sure you use a number like 220, 4.7k or 1M9.\n";
@@ -40,6 +44,7 @@ int main()
     std::cout << "Do you want to use 3 or 4 bands?\n";
      if(!(std::cin >> difficulty))
      {
+       if(std::cin.eof()) return 0;
        std::cout << "That's not a numerical figure! You fool!\n";
        std::cin.clear();
        std::cin.ignore(20000,'\n');
@@ -62,9 +67,15 @@ int main()
   int correctAnswers = 0;
   int answered =0;
   int question = 0;
-
+  
+  Display::clearScreen();
   Display::showRules(TIME_LIMIT,BONUS_TIME_AVAILABLE,bonusPerSecond);
+  
+  for (int s = DELAY_RULES;s>0;s--){
+    std::cout << "\rStaring in" << s << "..." << std::flush;
 
+    std::this_thread::sleep_for(std::chrono::seconds(1));
+  }
   Timer gameTimer(TIME_LIMIT);
   gameTimer.start();
 
@@ -73,6 +84,7 @@ int main()
     question++;
     RandomNumberGenerator resistor;
 
+    Display::clearScreen();
     Display::showQuestion(question,score,gameTimer.secondsLeft(), resistor, bands);
 
     Timer answerTimer(BONUS_TIME_AVAILABLE);
@@ -104,6 +116,8 @@ int main()
      Display::showWrong(resistor.getTotal(bands));
 
     }
+    std::cout << std::flush;
+    std:: this_thread::sleep_for(std::chrono::milliseconds(DELAY_QUESTIONS));
   }
   Display::showGameOver(correctAnswers,answered,score);
   
