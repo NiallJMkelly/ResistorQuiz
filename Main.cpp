@@ -2,6 +2,7 @@
 #include "Timer.hpp"
 #include "AnswerChecker.hpp"
 #include "Display.hpp"
+#include <windows.h>
 #include <iostream>
 #include <limits>
 #include <string>
@@ -34,6 +35,21 @@ std::string readAnswer()
 
     std::cout << "Didn't understand that one. Make sure you use a number like 220, 4.7k or 1M9.\n";
   }
+}
+#ifdef _WIN32
+#endif
+void discardPendingInput()
+{
+#ifdef _WIN32
+HANDLE input = GetStdHandle(STD_INPUT_HANDLE);
+DWORD mode = 0;
+
+if (input != INVALID_HANDLE_VALUE && GetConsoleMode(input, &mode) && !FlushConsoleInputBuffer(input))
+   {
+    std::cerr << "Could not clear input buffer. Error code 67 69\n";
+   }
+#endif
+  
 }
 int main()
 {
@@ -71,8 +87,8 @@ int main()
   Display::clearScreen();
   Display::showRules(TIME_LIMIT,BONUS_TIME_AVAILABLE,bonusPerSecond);
   
-  for (int s = DELAY_RULES;s>0;s--){
-    std::cout << "\rStaring in" << s << "..." << std::flush;
+  for (int s = DELAY_RULES;s>0;s--){ //couuntdown before the game starts
+    std::cout << "\rStaring in " << s << "..." << std::flush;
 
     std::this_thread::sleep_for(std::chrono::seconds(1));
   }
@@ -81,6 +97,7 @@ int main()
 
   while (!gameTimer.timeLimitReached())
   {
+    discardPendingInput();
     question++;
     RandomNumberGenerator resistor;
 
@@ -120,7 +137,8 @@ int main()
     std:: this_thread::sleep_for(std::chrono::milliseconds(DELAY_QUESTIONS));
   }
   Display::showGameOver(correctAnswers,answered,score);
-  
+
+  std::this_thread::sleep_for(std::chrono::seconds(10));
 
   return 0;
 
