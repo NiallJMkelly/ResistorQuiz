@@ -14,7 +14,7 @@
 #endif
 
 class Display {
-  inline static const std::array<std::string, 10> bandCodes = {
+  inline static const std::array<std::string, 10> colourCodes = {
     "\x1b[48;2;0;0;0m", // black
     "\x1b[48;2;139;69;19m", //brown
     "\x1b[48;2;220;20;20m", //red
@@ -62,7 +62,7 @@ public:
         if (i == count-1)
           std::cout << " ";
 
-        std::cout << bandCodes.at(digits[i]) << " " << BODY << " ";
+        std::cout << colourCodes.at(digits[i]) << " " << BODY << " ";
 
       }
       std::cout << RESET << wire << '\n';
@@ -108,5 +108,9 @@ public:
     std::cout << "Correct answers: " <<  correctCount << " / " << answered << '\n';
     std::cout << "Final Score:    " << score << '\n';
     std::cout << "==================================\n";
+  }
+  static void clearScreen()
+  {
+    std::cout << "\x1b[2J\x1b[3J\x1b[H" << std::flush; //clear screen
   }
 };
